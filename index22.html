@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Reading Room — A Curated Library</title>
+<meta name="description" content="A curated library of 180 recommended books across 10 shelves — wellbeing, romance, horror, fantasy, mystery, non-fiction, sci-fi, thriller, historical fiction, and biography." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 34 34" fill="none">
+            <path d="M4 6C4 6 9 3 17 6V28C9 25 4 28 4 28V6Z" fill="var(--gold)"/>
+            <path d="M30 6C30 6 25 3 17 6V28C25 25 30 28 30 28V6Z" fill="var(--parchment)" fill-opacity="0.9"/>
+            <line x1="17" y1="6" x2="17" y2="28" stroke="var(--ink)" stroke-width="1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">The Reading Room</span>
+          <span class="brand-sub">a curated library</span>
+        </span>
+      </a>
+
+      <nav class="shelf-nav" id="shelfNav" aria-label="Jump to shelf">
+        <!-- populated by app.js -->
+      </nav>
+
+      <div class="search-wrap">
+        <label for="searchInput" class="sr-only">Search books or authors</label>
+        <input type="search" id="searchInput" placeholder="Search title or author…" autocomplete="off" />
+        <span class="search-icon" aria-hidden="true">⌕</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Catalog est. 2026 · 10 shelves · 180 titles</p>
+      <h1 class="hero-title">Find the book that<br>finds <em>you</em>.</h1>
+      <p class="hero-copy">
+        A hand-picked library spanning wellbeing, romance, horror, fantasy, mystery, non‑fiction,
+        science fiction, thriller, historical fiction, and biography — each title stamped,
+        rated, and shelved by our editors.
+      </p>
+      <div class="hero-actions">
+        <a href="#wellbeing" class="btn btn-primary">Browse the shelves ↓</a>
+        <span class="hero-stat" id="heroStat">180 books curated</span>
+      </div>
+    </div>
+    <div class="hero-card" aria-hidden="true">
+      <div class="catalog-ticket">
+        <div class="ticket-row"><span>CARD NO.</span><span>F–014</span></div>
+        <div class="ticket-title">Project Hail Mary</div>
+        <div class="ticket-author">Andy Weir</div>
+        <div class="ticket-stars">★★★★★</div>
+        <div class="ticket-row small"><span>SHELF</span><span>Science Fiction</span></div>
+        <div class="ticket-punch"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS BANNER (search state) ============ -->
+  <div class="search-status" id="searchStatus" hidden>
+    <div class="search-status-inner">
+      <span id="searchStatusText"></span>
+      <button id="clearSearch" class="link-btn">Clear search</button>
+    </div>
+  </div>
+
+  <!-- ============ SHELVES (sections render here) ============ -->
+  <main id="shelves">
+    <!-- populated by app.js -->
+  </main>
+
+  <!-- ============ NO RESULTS ============ -->
+  <div class="empty-state" id="emptyState" hidden>
+    <p class="empty-title">No cards match that search.</p>
+    <p class="empty-copy">Try a different title, author, or clear the search to see every shelf.</p>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">The Reading Room</div>
+      <p class="footer-note">
+        Curated Score reflects our editors' overall recommendation out of 5 — a critical
+        and reader-reception estimate, not a live ratings feed.
+      </p>
+      <p class="footer-meta">Served fresh from a small Node.js catalog · <span id="footerCount"></span></p>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">↑</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
